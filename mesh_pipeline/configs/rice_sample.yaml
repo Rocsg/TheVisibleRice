@@ -1,0 +1,71 @@
+# Configuration exemple pour un dataset de riz
+# Copier et adapter ce fichier pour chaque dataset
+
+# Nom du dataset (utilisé pour les noms de fichiers)
+name: rice_sample
+
+# Configuration des données d'entrée
+input:
+  # Chemin vers le volume (relatif à ce fichier ou absolu)
+  path: ../data/volumes/rice_sample.mha
+  # Type: 'volume' (micro-CT) ou 'mesh' (retraitement)
+  type: volume
+  # Taille de voxel en mm (optionnel, utilisé si non présent dans métadonnées)
+  # voxel_size_mm: [0.01, 0.01, 0.01]
+
+# Couches anatomiques à extraire
+layers:
+  - name: cortex
+    iso_value: 120        # Valeur d'isosurface
+    color: [0.8, 0.6, 0.4]  # RGB [0-1] - beige/brun
+    opacity: 1.0
+    # Surcharges optionnelles:
+    # decimation_target: 0.15
+    # smoothing: false
+
+  - name: stele
+    iso_value: 180
+    color: [0.6, 0.4, 0.3]  # Brun foncé
+    opacity: 1.0
+
+  - name: aerenchyme
+    iso_value: 80
+    color: [0.9, 0.9, 0.8]  # Crème clair
+    opacity: 0.8
+
+# Configuration du traitement
+processing:
+  # Décimation: ratio de triangles à conserver (0.1 = 10%)
+  decimation_target: 0.1
+  # Méthode: 'quadric' (meilleure qualité) ou 'decimate_pro' (plus rapide)
+  decimation_method: quadric
+
+  # Lissage
+  smoothing: true
+  smoothing_iterations: 20
+  smoothing_pass_band: 0.1  # Plus petit = plus lisse
+
+  # Nettoyage
+  clean_mesh: true
+  compute_normals: true
+  normals_splitting: false   # Diviser aux arêtes vives
+  normals_consistency: true  # Orientation cohérente
+
+  # Options avancées
+  fill_holes: false
+  largest_component_only: false
+
+# Configuration de sortie
+output:
+  # Facteur d'échelle (1.0 = mm natifs)
+  scale_mm: 1.0
+  # Format final: 'glb', 'gltf', 'obj', 'ply'
+  format: glb
+  # Exporter aussi les formats intermédiaires (OBJ/PLY)
+  export_intermediate: true
+  # Niveaux de LOD (optionnel): [1.0, 0.5, 0.25] pour LOD0, LOD1, LOD2
+  # lod_levels: [1.0, 0.5]
+  # Combiner toutes les couches en un seul GLB
+  combine_layers: false
+  # Générer un fichier de métadonnées JSON
+  metadata_json: true

@@ -1,0 +1,4 @@
+cd mesh_pipeline
+make install-dev
+make export DATASET=rice_sample  # (quand tu auras un volume)
+make qc DATASET=rice_sample

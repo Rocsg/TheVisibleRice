@@ -1,0 +1,9 @@
+filename,file_size_mb,n_triangles,n_points,n_components,dim_x_mm,dim_y_mm,dim_z_mm,has_normals,normals_consistent,volume,surface_area,status,warnings,errors
+spheroids.obj,1.63,18098,9053,2,1.479,1.479,2.919,True,,2.722543,16.562172,ok,,
+ring_horizontal.obj,2.52,27458,13731,3,2.198,2.198,2.921,True,,4.187707,24.666537,ok,,
+connection.obj,1.34,14906,7455,1,1.48,1.48,2.92,True,,3.343178,13.194385,ok,,
+ring_tilted.obj,2.97,32122,16059,3,2.319,2.199,3.024,True,,4.474939,28.76904,ok,,
+ring_tilted.ply,0.81,32122,16059,3,2.319,2.199,3.024,True,,4.474939,28.76904,ok,,
+spheroids.ply,0.46,18098,9053,2,1.479,1.479,2.919,True,,2.722543,16.562172,ok,,
+ring_horizontal.ply,0.69,27458,13731,3,2.198,2.198,2.921,True,,4.187707,24.666537,ok,,
+connection.ply,0.38,14906,7455,1,1.48,1.48,2.92,True,,3.343178,13.194385,ok,,

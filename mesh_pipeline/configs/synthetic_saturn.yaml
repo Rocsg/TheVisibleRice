@@ -1,0 +1,44 @@
+# Configuration test Double Saturne
+name: synthetic_saturn
+
+input:
+  path: /home/rfernandez/Python_prog/arize/visible_rice_v1/data/volumes/synthetic_saturn.mha
+  type: volume
+
+layers:
+  - name: spheroids
+    iso_value: 195
+    color: [0.9, 0.7, 0.3]  # Doré
+    opacity: 1.0
+
+  - name: connection
+    iso_value: 175
+    color: [0.8, 0.5, 0.2]  # Orange foncé
+    opacity: 1.0
+
+  - name: ring_horizontal
+    iso_value: 148
+    color: [0.6, 0.8, 0.9]  # Bleu clair
+    opacity: 0.9
+
+  - name: ring_tilted
+    iso_value: 138
+    color: [0.5, 0.9, 0.7]  # Vert menthe
+    opacity: 0.9
+
+processing:
+  decimation_target: 0.15
+  decimation_method: quadric
+  smoothing: true
+  smoothing_iterations: 20
+  smoothing_pass_band: 0.08
+  clean_mesh: true
+  compute_normals: true
+  fill_holes: false
+  largest_component_only: false
+
+output:
+  scale_mm: 1.0
+  format: ply
+  export_intermediate: true
+  metadata_json: true

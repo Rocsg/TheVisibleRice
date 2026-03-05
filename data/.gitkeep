@@ -1,0 +1,8 @@
+# Ce dossier contient les données volumiques et meshes exportés
+# Les fichiers volumineux doivent être gérés via Git LFS
+
+# Structure attendue:
+# data/
+# ├── volumes/       # Fichiers micro-CT (.mha, .nii.gz, .tif)
+# ├── meshes/        # Meshes exportés (.obj, .ply, .glb)
+# └── configs/       # Configs dataset (si pas dans mesh_pipeline/configs)

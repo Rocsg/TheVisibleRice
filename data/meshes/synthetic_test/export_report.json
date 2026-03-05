@@ -1,0 +1,210 @@
+{
+  "name": "synthetic_test",
+  "timestamp": "2026-01-30T23:52:35.160736",
+  "input": {
+    "path": "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/volumes/synthetic_rice.mha",
+    "type": "volume",
+    "metadata": {
+      "path": "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/volumes/synthetic_rice.mha",
+      "format": ".mha",
+      "dimensions": [
+        100,
+        100,
+        150
+      ],
+      "spacing_mm": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scalar_range": [
+        8.0,
+        221.0
+      ],
+      "scalar_type": "unsigned char",
+      "n_voxels": 1500000
+    },
+    "stats": {
+      "min": 8.0,
+      "max": 221.0,
+      "mean": 97.91552933333334,
+      "std": 63.752111081697834,
+      "median": 117.0,
+      "non_zero_ratio": 1.0
+    }
+  },
+  "output_dir": "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test",
+  "preview_only": false,
+  "layers": [
+    {
+      "layer": "cortex",
+      "iso_value": 140,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 299934,
+          "n_points": 161131
+        },
+        "final": {
+          "n_points": 31002,
+          "n_triangles": 59871,
+          "n_cells": 59871,
+          "bounds": {
+            "x_min": 0.09600366652011871,
+            "x_max": 1.9036377668380737,
+            "y_min": 0.09625021368265152,
+            "y_max": 1.90337336063385,
+            "z_min": -0.0005148066557012498,
+            "z_max": 2.981760025024414
+          },
+          "center": {
+            "x": 0.9998207166790962,
+            "y": 0.9998117871582508,
+            "z": 1.4906226091843564
+          },
+          "dimensions": {
+            "x": 1.807634100317955,
+            "y": 1.8071231469511986,
+            "z": 2.9822748316801153
+          },
+          "volume": 12.092967369921443,
+          "surface_area": 38.204629277985326
+        },
+        "reduction_percent": 80.03860849386865
+      },
+      "processing": {
+        "decimation_target": 0.2,
+        "smoothing": true,
+        "time_seconds": 1.6226789951324463
+      },
+      "color": [
+        0.8,
+        0.6,
+        0.4
+      ],
+      "opacity": 1.0,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test/cortex.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test/cortex.ply"
+      ]
+    },
+    {
+      "layer": "stele",
+      "iso_value": 190,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 71998,
+          "n_points": 39455
+        },
+        "final": {
+          "n_points": 7454,
+          "n_triangles": 14362,
+          "n_cells": 14362,
+          "bounds": {
+            "x_min": 0.6165459752082825,
+            "x_max": 1.3837313652038574,
+            "y_min": 0.5958178043365479,
+            "y_max": 1.404289960861206,
+            "z_min": -0.00035380746703594923,
+            "z_max": 2.9802732467651367
+          },
+          "center": {
+            "x": 1.00013867020607,
+            "y": 1.000053882598877,
+            "z": 1.4899597196490504
+          },
+          "dimensions": {
+            "x": 0.767185389995575,
+            "y": 0.8084721565246582,
+            "z": 2.9806270542321727
+          },
+          "volume": 1.324683638059704,
+          "surface_area": 8.219342901910611
+        },
+        "reduction_percent": 80.0522236728798
+      },
+      "processing": {
+        "decimation_target": 0.2,
+        "smoothing": true,
+        "time_seconds": 0.2760162353515625
+      },
+      "color": [
+        0.6,
+        0.4,
+        0.3
+      ],
+      "opacity": 1.0,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test/stele.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test/stele.ply"
+      ]
+    },
+    {
+      "layer": "aerenchyme",
+      "iso_value": 55,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 431840,
+          "n_points": 239294
+        },
+        "final": {
+          "n_points": 42179,
+          "n_triangles": 75722,
+          "n_cells": 75722,
+          "bounds": {
+            "x_min": 0.08392762392759323,
+            "x_max": 1.9165006875991821,
+            "y_min": 0.08393353223800659,
+            "y_max": 1.9158071279525757,
+            "z_min": -0.00159732555039227,
+            "z_max": 2.982008457183838
+          },
+          "center": {
+            "x": 1.0002141557633877,
+            "y": 0.9998703300952911,
+            "z": 1.4902055658167228
+          },
+          "dimensions": {
+            "x": 1.832573063671589,
+            "y": 1.831873595714569,
+            "z": 2.98360578273423
+          },
+          "volume": 7.855972561314737,
+          "surface_area": 39.62137506665713
+        },
+        "reduction_percent": 82.4652649129307
+      },
+      "processing": {
+        "decimation_target": 0.2,
+        "smoothing": true,
+        "time_seconds": 2.058161735534668
+      },
+      "color": [
+        0.9,
+        0.9,
+        0.8
+      ],
+      "opacity": 0.8,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test/aerenchyme.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_test/aerenchyme.ply"
+      ]
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total_time_seconds": 4.16892671585083,
+    "total_triangles": 149955,
+    "successful_layers": 3,
+    "total_layers": 3,
+    "errors_count": 0
+  },
+  "status": "success"
+}

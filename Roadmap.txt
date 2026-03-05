@@ -1,0 +1,399 @@
+Tu interviens comme assistant de développement sur un projet de visualisation immersive de structures anatomiques du riz issues d’imagerie X-ray (micro-CT / synchrotron), avec un focus sur les réseaux d’aérenchymes.
+
+L’objectif n’est pas de faire du rendu volumique temps réel sur le casque, mais de construire un pipeline robuste et reproductible d’export de meshes scientifiques (issus de volumes 3D) vers une application VR autonome sur Meta Quest (Android), destinée à la navigation immersive, à l’exploration qualitative et à la médiation scientifique.
+
+Contraintes majeures:
+
+Pas de GPU cloud disponible .. le calcul lourd (segmentation, isosurfaces, décimation) est fait offline sur machine classique.
+
+Le casque VR doit fonctionner en standalone, sans streaming réseau.
+
+Les données embarquées sont des meshes optimisés (pas de volume rendering embarqué).
+
+La qualité géométrique et la cohérence métrique sont prioritaires sur le photoréalisme.
+
+Choix technologiques imposés:
+
+Python + VTK pour l’extraction et l’optimisation des meshes (isosurfaces, nettoyage, décimation, normales).
+
+Export intermédiaire en OBJ/PLY, puis conversion en glTF / GLB pour l’embarqué.
+
+Unity (Android / Meta Quest) uniquement comme viewer VR léger (navigation, manipulation, activation/désactivation de couches).
+
+Pas de Unity pour la génération géométrique, pas de volume rendering, pas de shaders complexes.
+
+Fonctionnalités attendues côté pipeline:
+
+Lecture de volumes 3D (micro-CT) ou meshes existants.
+
+Extraction de plusieurs couches anatomiques (ex: cortex, stèle, aérenchyme).
+
+Décimation contrôlée + éventuels LOD.
+
+Export propre, métrique (mm), traçable (logs, métadonnées).
+
+Scripts CLI, batchables, configurables par fichier YAML.
+
+Environnement Python isolé (venv dédié).
+
+Fonctionnalités attendues côté Unity:
+
+Chargement de meshes GLB embarqués.
+
+Interaction VR basique: teleport, grab, rotation, scaling.
+
+Activation/désactivation de couches anatomiques.
+
+Stabilité et performance sur Meta Quest (72 fps cible).
+
+Tu dois:
+
+Produire du code clair, modulaire, documenté.
+
+Privilégier la robustesse, la lisibilité et la reproductibilité.
+
+Ne pas introduire de dépendances inutiles.
+
+Rester strictement dans ce cadre (pas d’extensions créatives non demandées).
+
+
+
+
+0) Préparer le dépôt et le dossier projet
+
+Créer un repo Git (mono-repo) avec 3 dossiers:
+
+mesh_pipeline/ (Python + VTK .. export meshes)
+
+unity_viewer/ (Unity Quest .. app Android)
+
+data/ (volumes, meshes exportés, configs .. ignoré ou géré via LFS)
+
+Ajouter un fichier README.md avec:
+
+objectifs
+
+versions testées
+
+commandes de run
+
+Dépendances .. aucune.
+
+1) Environnement Python dédié (venv)
+
+Actions
+
+Créer un venv:
+
+python -m venv .venv
+
+activer
+
+pip install -U pip
+
+Créer requirements.txt ou pyproject.toml.
+
+Dépendances Python (minimum)
+
+vtk
+
+numpy
+
+pyyaml (config)
+
+tqdm (progress)
+
+optionnel: pyvista (debug rapide), trimesh (inspection), scikit-image (pré-traitements)
+
+Notes
+
+Sur Linux, le package vtk via pip marche souvent, sinon conda-forge est plus simple. Si tu veux rester pip-only, teste d’abord pip install vtk.
+
+Tâche codage à déléguer
+
+“écris un pyproject.toml minimal + script d’installation + Makefile ou justfile pour install, run, format, lint”.
+
+2) Standardiser les entrées et configs
+
+Actions
+
+Définir un format d’entrée unique:
+
+volume *.mha ou *.nii.gz ou série *.tif
+
+ou déjà un mesh *.ply/*.obj (option mesh-only)
+
+Définir un YAML de config par dataset:
+
+iso-values
+
+decimation target
+
+smoothing on/off
+
+output scale (mm)
+
+export format (GLB recommandé)
+
+Dépendances
+
+pyyaml
+
+Tâche codage à déléguer
+
+“écris un loader de config YAML + validation (types, ranges)”.
+
+3) Pipeline mesh à partir d’un volume (VTK)
+
+Objectif .. sortir 3 à N meshes propres et légers.
+
+Actions
+
+Pré-traitements (selon cas):
+
+resample éventuel
+
+threshold / mask
+
+morphology légère si trous (optionnel)
+
+Extraction isosurface:
+
+vtkFlyingEdges3D (ou vtkMarchingCubes si besoin)
+
+vtkCleanPolyData
+
+Optimisation mesh:
+
+vtkTriangleFilter si nécessaire
+
+vtkDecimatePro ou vtkQuadricDecimation
+
+recalcul normales vtkPolyDataNormals (cohérent)
+
+smoothing léger vtkWindowedSincPolyDataFilter si utile
+
+Export:
+
+PLY/OBJ en sortie “source”
+
+conversion en GLB via outil externe ou code (voir étape 4)
+
+Dépendances
+
+vtk, numpy, tqdm
+
+Tâches codage à déléguer
+
+“écris un script CLI export_meshes.py:
+
+args: input volume, config YAML, output dir
+
+outputs: meshes séparés + log JSON (nb triangles, temps, bbox, scale)
+
+mode --preview qui affiche stats sans exporter”
+
+“ajoute un mode batch --input_dir”.
+
+4) Conversion vers GLB (pour Unity)
+
+Tu as 3 options .. choisis la plus simple opérationnellement.
+
+Option A (souvent la plus simple) .. Blender en ligne de commande
+
+exporter PLY/OBJ depuis VTK
+
+blender --background --python convert_to_glb.py -- in.obj out.glb
+
+Option B .. MeshLab server (moins maintenu)
+Option C .. python glTF (plus fragile)
+
+Dépendances
+
+Blender installé sur la machine de conversion
+
+Tâches codage à déléguer
+
+“écris un script Blender convert_to_glb.py:
+
+importe OBJ/PLY
+
+applique scale/rotation standard
+
+triangule si besoin
+
+export GLB
+
+option pour regrouper plusieurs objets dans un seul GLB”
+
+5) Contrôle qualité automatique des meshes
+
+Actions
+
+Vérifier:
+
+nb triangles
+
+composantes connexes
+
+orientation normales
+
+bbox + échelle
+
+fichiers trop gros
+
+Générer un rapport:
+
+report.html ou report.md
+
+mini captures d’écran (optionnel)
+
+Dépendances
+
+trimesh (utile), ou uniquement VTK
+
+Tâches codage à déléguer
+
+“écris qc_mesh.py qui prend un dossier de meshes et sort un tableau CSV + warnings”.
+
+6) Budgets de perf “Quest-friendly”
+
+Actions
+
+Définir des seuils cibles:
+
+triangles totaux scène: commencer 300k à 1M max
+
+nombre d’objets: limiter (draw calls)
+
+tailles GLB: viser < 200–500 MB total au début
+
+LOD:
+
+LOD0, LOD1 (et LOD2 optionnel) via décimation à différents niveaux
+
+exporter un GLB par LOD ou un GLB multi-mesh
+
+Tâches codage à déléguer
+
+“ajoute au pipeline l’export multi-LOD à partir d’un même mesh”.
+
+7) Unity Quest viewer “mignon” (sans volume rendering)
+
+Actions
+
+Créer projet Unity:
+
+Build Android
+
+XR OpenXR + Meta Quest
+
+URP
+
+contrôles de base
+
+Import GLB
+
+plugin glTFast ou conversion GLB->FBX si tu veux zéro dépendance runtime
+
+Interaction minimale:
+
+Teleport
+
+Grab/rotate/scale du modèle
+
+Toggle couches (UI simple)
+
+Reset
+
+Packaging données:
+
+StreamingAssets pour embarqué
+
+AssetBundles si tu veux changer dataset sans rebuild
+
+Dépendances
+
+Unity + Android SDK/NDK
+
+Meta XR / OpenXR packages
+
+Tâches codage à déléguer
+
+“écris les scripts Unity C#:
+
+DatasetLoader (charge un dossier de GLB)
+
+LayerToggleUI
+
+GrabScaleRotate
+
+ResetPose
+
+FPSCounter”
+
+“écris une scène template et une doc pas à pas”.
+
+8) Tests et critères d’acceptation
+
+Actions
+
+Test technique
+
+10 min d’usage sans nausea
+
+72 fps stable
+
+pas de crash sur charge dataset
+
+Test scientifique
+
+repères d’échelle (1 cm, 1 mm)
+
+orientation (axes)
+
+couches cohérentes
+
+Démo
+
+un bouton “story mode” (3 points de vue prédéfinis)
+
+Tâches codage à déléguer
+
+“ajoute des presets de caméra/position et un mode guidé”.
+
+9) Gestion des versions et reproductibilité
+
+Actions
+
+requirements.txt figé + pip freeze dans requirements-lock.txt
+
+un script run_pipeline.sh ou invoke/make
+
+conventions de nommage et métadonnées (dataset id, voxel size, iso)
+
+Tâche codage à déléguer
+
+“écris un Makefile:
+
+make install
+
+make export DATASET=...
+
+make qc DATASET=...”
+
+10) Extensions “plus tard”
+
+Volume rendering .. seulement si tu reviens à du GPU sur PC ou si tu acceptes un rendu volumique simplifié sur Quest.
+
+Streaming .. si tu obtiens une workstation GPU ou un cloud GPU.
+
+Prompts prêts à copier pour Claude (exemples)
+
+“Écris un script Python CLI export_meshes.py basé sur VTK qui charge un volume, applique une isosurface (FlyingEdges3D), clean, decimate, normals, export OBJ/PLY, et génère un log JSON des stats.”
+
+“Écris un script Blender headless convert_to_glb.py qui convertit OBJ/PLY vers GLB avec options de scale, rotation, et export multi-objets.”
+
+“Écris un pyproject.toml minimal + instructions install + Makefile pour exécuter pipeline et QC.”
+
+Si tu me donnes tes formats d’entrée réels (MHA, NIfTI, TIFF stack) et comment tu définis les iso-values (air vs tissu), je te verrouille les paramètres par défaut du pipeline VTK (filtres et ordre) pour minimiser les surprises.

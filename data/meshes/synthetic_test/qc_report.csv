@@ -1,0 +1,7 @@
+filename,file_size_mb,n_triangles,n_points,n_components,dim_x_mm,dim_y_mm,dim_z_mm,has_normals,normals_consistent,volume,surface_area,status,warnings,errors
+stele.obj,1.34,14362,7454,80,0.767,0.808,2.981,True,,1.324684,8.219343,warning,Many components: 80 > 10,
+cortex.obj,5.84,59871,31002,258,1.808,1.807,2.982,True,,12.092967,38.204629,warning,Many components: 258 > 10,
+aerenchyme.obj,7.75,75722,42179,1830,1.833,1.832,2.984,True,,7.855973,39.621375,warning,Many components: 1830 > 10,
+stele.ply,0.37,14362,7454,80,0.767,0.808,2.981,True,,1.324684,8.219343,warning,Many components: 80 > 10,
+cortex.ply,1.54,59871,31002,258,1.808,1.807,2.982,True,,12.092967,38.204629,warning,Many components: 258 > 10,
+aerenchyme.ply,2.03,75722,42179,1830,1.833,1.832,2.984,True,,7.855973,39.621375,warning,Many components: 1830 > 10,

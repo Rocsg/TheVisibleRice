@@ -1,0 +1,262 @@
+{
+  "name": "synthetic_saturn",
+  "timestamp": "2026-01-31T01:04:38.276897",
+  "input": {
+    "path": "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/volumes/synthetic_saturn.mha",
+    "type": "volume",
+    "metadata": {
+      "path": "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/volumes/synthetic_saturn.mha",
+      "format": ".mha",
+      "dimensions": [
+        150,
+        150,
+        180
+      ],
+      "spacing_mm": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scalar_range": [
+        0.0,
+        200.0
+      ],
+      "scalar_type": "unsigned char",
+      "n_voxels": 4050000
+    },
+    "stats": {
+      "min": 0.0,
+      "max": 200.0,
+      "mean": 26.19818765432099,
+      "std": 64.81285004943248,
+      "median": 0.0,
+      "non_zero_ratio": 0.1425637037037037
+    }
+  },
+  "output_dir": "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn",
+  "preview_only": false,
+  "layers": [
+    {
+      "layer": "spheroids",
+      "iso_value": 195,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 120656,
+          "n_points": 60332
+        },
+        "final": {
+          "n_points": 9053,
+          "n_triangles": 18098,
+          "n_cells": 18098,
+          "bounds": {
+            "x_min": 0.7605996131896973,
+            "x_max": 2.2394003868103027,
+            "y_min": 0.7605996131896973,
+            "y_max": 2.2394003868103027,
+            "z_min": 0.3405981659889221,
+            "z_max": 3.25940203666687
+          },
+          "center": {
+            "x": 1.5,
+            "y": 1.5,
+            "z": 1.8000001013278961
+          },
+          "dimensions": {
+            "x": 1.4788007736206055,
+            "y": 1.4788007736206055,
+            "z": 2.918803870677948
+          },
+          "volume": 2.7225431089017054,
+          "surface_area": 16.56217216961921
+        },
+        "reduction_percent": 85.00033152101844
+      },
+      "processing": {
+        "decimation_target": 0.15,
+        "smoothing": true,
+        "time_seconds": 0.5358438491821289
+      },
+      "color": [
+        0.9,
+        0.7,
+        0.3
+      ],
+      "opacity": 1.0,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/spheroids.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/spheroids.ply"
+      ]
+    },
+    {
+      "layer": "connection",
+      "iso_value": 175,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 99384,
+          "n_points": 49694
+        },
+        "final": {
+          "n_points": 7455,
+          "n_triangles": 14906,
+          "n_cells": 14906,
+          "bounds": {
+            "x_min": 0.7600209712982178,
+            "x_max": 2.2399792671203613,
+            "y_min": 0.7600209712982178,
+            "y_max": 2.2399792671203613,
+            "z_min": 0.34001901745796204,
+            "z_max": 3.2599806785583496
+          },
+          "center": {
+            "x": 1.5000001192092896,
+            "y": 1.5000001192092896,
+            "z": 1.7999998480081558
+          },
+          "dimensions": {
+            "x": 1.4799582958221436,
+            "y": 1.4799582958221436,
+            "z": 2.9199616611003876
+          },
+          "volume": 3.3431782633048504,
+          "surface_area": 13.194385019695753
+        },
+        "reduction_percent": 85.00160991708927
+      },
+      "processing": {
+        "decimation_target": 0.15,
+        "smoothing": true,
+        "time_seconds": 0.4758434295654297
+      },
+      "color": [
+        0.8,
+        0.5,
+        0.2
+      ],
+      "opacity": 1.0,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/connection.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/connection.ply"
+      ]
+    },
+    {
+      "layer": "ring_horizontal",
+      "iso_value": 148,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 183064,
+          "n_points": 91534
+        },
+        "final": {
+          "n_points": 13731,
+          "n_triangles": 27458,
+          "n_cells": 27458,
+          "bounds": {
+            "x_min": 0.4009534418582916,
+            "x_max": 2.599052667617798,
+            "y_min": 0.4009530246257782,
+            "y_max": 2.599052667617798,
+            "z_min": 0.3392564058303833,
+            "z_max": 3.2607436180114746
+          },
+          "center": {
+            "x": 1.5000030547380447,
+            "y": 1.500002846121788,
+            "z": 1.800000011920929
+          },
+          "dimensions": {
+            "x": 2.1980992257595062,
+            "y": 2.1980996429920197,
+            "z": 2.9214872121810913
+          },
+          "volume": 4.1877073305264645,
+          "surface_area": 24.666537006233302
+        },
+        "reduction_percent": 85.00087401127475
+      },
+      "processing": {
+        "decimation_target": 0.15,
+        "smoothing": true,
+        "time_seconds": 0.908890962600708
+      },
+      "color": [
+        0.6,
+        0.8,
+        0.9
+      ],
+      "opacity": 0.9,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/ring_horizontal.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/ring_horizontal.ply"
+      ]
+    },
+    {
+      "layer": "ring_tilted",
+      "iso_value": 138,
+      "status": "success",
+      "stats": {
+        "raw": {
+          "n_triangles": 214152,
+          "n_points": 107074
+        },
+        "final": {
+          "n_points": 16059,
+          "n_triangles": 32122,
+          "n_cells": 32122,
+          "bounds": {
+            "x_min": 0.3407450318336487,
+            "x_max": 2.659255027770996,
+            "y_min": 0.4005914628505707,
+            "y_max": 2.5994112491607666,
+            "z_min": 0.3389805555343628,
+            "z_max": 3.362752914428711
+          },
+          "center": {
+            "x": 1.5000000298023224,
+            "y": 1.5000013560056686,
+            "z": 1.8508667349815369
+          },
+          "dimensions": {
+            "x": 2.3185099959373474,
+            "y": 2.198819786310196,
+            "z": 3.023772358894348
+          },
+          "volume": 4.4749393989856765,
+          "surface_area": 28.769039569570136
+        },
+        "reduction_percent": 85.0003735664388
+      },
+      "processing": {
+        "decimation_target": 0.15,
+        "smoothing": true,
+        "time_seconds": 1.0696306228637695
+      },
+      "color": [
+        0.5,
+        0.9,
+        0.7
+      ],
+      "opacity": 0.9,
+      "output_files": [
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/ring_tilted.obj",
+        "/home/rfernandez/Python_prog/arize/visible_rice_v1/data/meshes/synthetic_saturn/ring_tilted.ply"
+      ]
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total_time_seconds": 3.1259355545043945,
+    "total_triangles": 92584,
+    "successful_layers": 4,
+    "total_layers": 4,
+    "errors_count": 0
+  },
+  "status": "success"
+}

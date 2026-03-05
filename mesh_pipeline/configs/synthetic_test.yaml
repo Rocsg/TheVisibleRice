@@ -1,0 +1,39 @@
+# Configuration test synthétique
+name: synthetic_test
+
+input:
+  path: /home/rfernandez/Python_prog/arize/visible_rice_v1/data/volumes/synthetic_rice.mha
+  type: volume
+
+layers:
+  - name: cortex
+    iso_value: 140
+    color: [0.8, 0.6, 0.4]
+    opacity: 1.0
+
+  - name: stele
+    iso_value: 190
+    color: [0.6, 0.4, 0.3]
+    opacity: 1.0
+
+  - name: aerenchyme
+    iso_value: 55
+    color: [0.9, 0.9, 0.8]
+    opacity: 0.8
+
+processing:
+  decimation_target: 0.2
+  decimation_method: quadric
+  smoothing: true
+  smoothing_iterations: 15
+  smoothing_pass_band: 0.1
+  clean_mesh: true
+  compute_normals: true
+  fill_holes: false
+  largest_component_only: false
+
+output:
+  scale_mm: 1.0
+  format: ply
+  export_intermediate: true
+  metadata_json: true
